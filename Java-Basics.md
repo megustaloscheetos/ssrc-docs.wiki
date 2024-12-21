@@ -10,7 +10,8 @@ Here are some basic types...
 | boolean | Yes/No, True/False | `True`, `False` |
 | String | Text | `"My Text"`
 | int | Full number in between -2147483648 to 2147483647 | `25` |
-| long | *Long* Number in between -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807 | `2121919192921` 
+| long | *Long* Number in between -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807 | `2121919192921`
+| double | Decimal number in between 4.9e-324 to 1.8e+308 | `3.4`
 | DcMotor | A variable for a physical motor | `(DcMotor) hardwareMap.get("motorName")`
 | Servo | A variable for a physical servo | `(Servo) hardwareMap.get("servoName")`
 
