@@ -114,3 +114,84 @@ coolCar.start();
 
 int theCarsNumber = coolCar.number;
 ```
+
+### Access Modifiers
+In Java we use access modifiers to control access control for Objects and Classes.
+| Modifier | Restriction |
+| ------------- | ------------- |
+| `public` | No restriction |
+| `private` | Only accessible within the same class or object |
+
+For example...
+```java
+public class MyClass {
+   public int number = 34;
+   private int anotherNumber = 46;
+
+   public int getNum() {
+      // We can use or **even return** private values inside the class!
+      int added = anotherNumber + 4;
+      return anotherNumber;
+   }
+}
+
+// Using
+MyClass object = new MyClass();
+
+int x = object.number;
+int anotherNumber = object.getNum();
+
+// WILL NOT RUN
+// WE CANNOT DO THIS. #anotherNumber is private!
+int z = object.anotherNumber;
+```
+
+### (Static)s
+Java is all about associations. Specifically, we can either associate things with Classes or Objects.
+Classes become Objects through instantiation. `new Class();`
+
+By default, we associate things with Objects. So, by default, we can only use things by first instantiating a Class or making it an Object.
+```java
+public class MyClass {
+   public int numba = 44;
+
+   public void methodA() {
+
+   }
+}
+
+// Usage
+MyClass instant = MyClass();
+int num = instant.numba;
+instant.methodA();
+
+// NOT LEGAL; WILL NOT COMPILE
+int num = MyClass.numba;
+MyClass.methodA();
+```
+
+However, we use the `static` keyword to associate things with a Class! So, instantiation is not required!
+```java
+public class MyClass {
+   public static int numba = 44;
+
+   public static void methodB() {
+      // Do Stuff
+      numba = 2;
+   }
+
+   // If we were to change numba, that change would be reflect on all occurrences below. STATIC
+}
+
+// Usage
+int num = MyClass.numba;
+MyClass.methodB();
+
+// This is possible too! Though we are using the same instance of numba. Hence, this is where "static" comes in!
+MyClass instant = MyClass();
+int num = instant.numba;
+instant.methodB();
+```
+
+>[!NOTE]
+> Statics are instantiated at the start of the program. Importantly, there is only one instance at a time that is associated with a Class!
